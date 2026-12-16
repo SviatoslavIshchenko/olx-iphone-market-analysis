@@ -1,0 +1,50 @@
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# PyCharm Configuration
+.idea/
+
+# Environment Variables
+.env
+.env.*
+!.env.example
+
+# SQLite Databases
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.db-journal
+
+# Raw Data
+data/raw/*
+!data/raw/.gitkeep
+
+# Processed Data
+data/processed/*
+!data/processed/.gitkeep
+
+# Log Files
+logs/*
+!logs/.gitkeep
+*.log
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini

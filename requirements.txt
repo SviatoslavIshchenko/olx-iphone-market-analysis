@@ -1,0 +1,30 @@
+# Web Scraping
+requests
+beautifulsoup4
+lxml
+
+# Data Processing
+pandas
+numpy
+
+# Data Visualization
+matplotlib
+seaborn
+
+# Statistical Analysis and Modeling
+scipy
+statsmodels
+scikit-learn
+
+# Data Export
+openpyxl
+
+# Jupyter Notebook
+jupyter
+ipykernel
+
+# Testing
+pytest
+
+# Environment Configuration
+python-dotenv
