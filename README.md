@@ -4,9 +4,10 @@
 ### Web Scraping | Data Quality Engineering | Statistical & Economic Analysis
 
 ![Python](https://img.shields.io/badge/Python-3.12.10-3776AB)
-![Tests](https://img.shields.io/badge/tests-975%20passed-brightgreen)
-![Statement Coverage](https://img.shields.io/badge/statement%20coverage-100%25-brightgreen)
-![Branch Coverage](https://img.shields.io/badge/branch%20coverage-100%25-brightgreen)
+![Tests](https://img.shields.io/badge/tests-1034%20passed-brightgreen)
+![Combined Code Coverage](https://img.shields.io/badge/combined%20coverage-92%25-brightgreen)
+![Scraper Statement Coverage](https://img.shields.io/badge/scraper%20statement%20coverage-100%25-brightgreen)
+![Scraper Branch Coverage](https://img.shields.io/badge/scraper%20branch%20coverage-100%25-brightgreen)
 ![Reproducibility](https://img.shields.io/badge/Reproducibility-Validated-brightgreen)
 ![Status](https://img.shields.io/badge/Status-In_Development-blue)
 
@@ -53,7 +54,7 @@ The planned analytical objectives include:
 - Identify unusual prices and potential outliers.
 - Analyze the relationship between product characteristics
   and asking prices.
-- Estimate price depreciation across iPhone generations.
+- Analyze cross-sectional price differences by model age.
 - Develop statistical and econometric pricing models.
 - Identify potential market segments.
 - Generate business-oriented analytical recommendations.
@@ -78,14 +79,14 @@ The project is currently under active development.
 | Data quality assessment | Completed |
 | Unit testing | Completed |
 | Integration testing | Completed |
-| Statement and branch coverage | Completed |
+| Scraper statement and branch coverage | Completed (100%) |
 | Clean environment verification | Completed (pre-reporting baseline) |
 | Testing documentation | Completed |
 | Quality report persistence | Completed |
 | Live data acquisition | Planned |
-| Data cleaning and transformation | Planned |
-| Database integration | Planned |
-| Exploratory data analysis | Planned |
+| Data cleaning and transformation | Completed |
+| Database integration | Completed |
+| Exploratory data analysis | Completed |
 | Statistical and econometric modeling | Planned |
 | Market analytics and visualization | Planned |
 | Final analytical report | Planned |
@@ -102,10 +103,12 @@ foundation for the subsequent analytical stages.
 | Extracted product listings | 51 |
 | Fields per listing | 17 |
 | Total data values | 867 |
-| Automated tests | 975 |
-| Unit tests | 769 |
-| Integration tests | 206 |
-| Portable automated tests (expected) | 960 |
+| Automated tests | 1034 |
+| Original scraper unit tests | 769 |
+| Original scraper integration tests | 206 |
+| Data cleaning tests | 44 |
+| Database tests | 15 |
+| Portable automated tests | 1019 |
 | Statement coverage | 100% |
 | Branch coverage | 100% |
 | Covered statements | 420 / 420 |
@@ -186,9 +189,9 @@ flowchart TD
     Q --> R[JSON Report Persistence]
     R --> S[Report Loading and Verification]
 
-    G -. Planned .-> J[Data Cleaning]
-    J -.-> K[Database and Data Storage]
-    K -.-> L[Exploratory Data Analysis]
+    G --> J[Data Cleaning and Feature Engineering]
+    J --> K[SQLite Database and SQL Analytics]
+    K --> L[Exploratory Data Analysis]
     L -.-> M[Statistical and Econometric Modeling]
     M -.-> N[Market Analytics]
     N -.-> O[Business Recommendations]
@@ -200,6 +203,8 @@ flowchart TD
     P --> Q
     P --> R
     P --> S
+    P --> J
+    P --> K
 ```
 
 Solid connections represent the implemented processing
@@ -225,11 +230,23 @@ olx-iphone-market-analysis/
 │   ├── quality.py
 │   └── reporting.py
 │
+├── processing/
+│   ├── cleaning.py
+│   └── exporting.py
+│
+├── database/
+│   ├── db_manager.py
+│   ├── loading.py
+│   ├── queries.py
+│   ├── schema.sql
+│   └── views.sql
+│
 ├── data/
 │   ├── raw/
 │   └── processed/
 │
-├── database/
+├── notebooks/
+│   └── 01_exploratory_data_analysis.ipynb
 │
 ├── docs/
 │   ├── TESTING.md
@@ -237,10 +254,14 @@ olx-iphone-market-analysis/
 │
 ├── images/
 │   ├── test_coverage_report.png
-│   └── clean_environment_coverage.png
+│   ├── clean_environment_coverage.png
+│   ├── eda_price_distribution.png
+│   ├── eda_market_segmentation.png
+│   ├── eda_price_variability.png
+│   ├── eda_correlation_matrix.png
+│   └── eda_price_determinants.png
 │
 ├── logs/
-├── notebooks/
 ├── reports/
 │
 ├── tests/
@@ -251,7 +272,9 @@ olx-iphone-market-analysis/
 │   ├── test_quality.py
 │   ├── test_reporting.py
 │   ├── test_integration.py
-│   └── test_pipeline.py
+│   ├── test_pipeline.py
+│   ├── test_cleaning.py
+│   └── test_database.py
 │
 ├── .gitignore
 ├── pytest.ini
@@ -260,15 +283,17 @@ olx-iphone-market-analysis/
 └── README.md
 ```
 
-The structure represents the current development workspace.
+The repository follows a modular architecture separating
+data extraction, quality engineering, data processing,
+relational storage, and statistical analysis.
 
-Local datasets, virtual environments, generated coverage
-reports, and temporary files are excluded from version control
-where configured in `.gitignore`.
+Local datasets, generated databases, virtual environments,
+temporary files, and coverage artifacts are excluded
+from version control where configured in `.gitignore`.
 
-Some directories are reserved for future analytical stages
-and may not appear in a fresh Git clone until tracked files
-are added.
+The public repository includes the analytical source code,
+synthetic test fixtures, documentation, and selected
+analytical visualizations.
 
 ---
 
@@ -469,12 +494,162 @@ The generated report is stored locally at:
 The generated JSON report is excluded from version control
 and can be reproduced using the processing pipeline.
 
+
+### 9.7. Data Cleaning and Feature Engineering
+
+The data processing module transforms extracted
+marketplace records into structured analytical datasets.
+
+The implemented functionality includes:
+
+- Price normalization and currency standardization.
+- iPhone model and generation identification.
+- Storage capacity extraction and normalization.
+- Product condition classification.
+- Battery health extraction.
+- Product problem and warranty indicators.
+- Geographic information extraction.
+- Listing date normalization.
+- Model age calculation.
+- Price segmentation.
+- Logarithmic transformations.
+- Analytical and regression eligibility indicators.
+- CSV and multi-sheet Excel export.
+
+#### Analytical Dataset Summary
+
+| Metric | Result |
+|---|---:|
+| Original records | 51 |
+| Original fields | 17 |
+| Engineered fields | 40 |
+| Total analytical fields | 57 |
+| Unique listing IDs | 51 |
+| Market analysis records | 50 |
+| Market analysis coverage | 98.04% |
+| Regression-ready records | 38 |
+| Regression coverage | 74.51% |
+| Data cleaning tests | 44 |
+
+---
+
+### 9.8. Relational Database and SQL Analytics
+
+The project implements a relational SQLite database
+for structured data storage and analytical querying.
+
+The database architecture supports:
+
+- Relational data organization.
+- Historical market snapshots.
+- Primary and foreign key constraints.
+- Transactional data loading.
+- Duplicate prevention.
+- SQL views and indexes.
+- Parameterized analytical queries.
+- Integration with Pandas and Jupyter Notebook.
+
+| Database Component | Result |
+|---|---:|
+| Relational tables | 3 |
+| SQL views | 6 |
+| Explicit indexes | 4 |
+| Analytical SQL queries | 7 |
+| Database tests | 15 |
+
+Historical storage is supported by the database
+architecture. The current dataset contains only one
+market snapshot and does not support longitudinal
+price analysis.
+
+---
+
+### 9.9. Exploratory Data Analysis
+
+The exploratory analysis is implemented in a dedicated
+Jupyter Notebook using data retrieved from SQLite.
+
+[View the Exploratory Data Analysis Notebook](notebooks/01_exploratory_data_analysis.ipynb)
+
+#### Key Market Indicators
+
+| Indicator | Result |
+|---|---:|
+| Valid price observations | 50 |
+| Unique iPhone models | 24 |
+| Unique locations | 31 |
+| Mean asking price | UAH 12,634.08 |
+| Median asking price | UAH 8,200.00 |
+| Minimum asking price | UAH 200.00 |
+| Maximum asking price | UAH 53,200.00 |
+| Coefficient of variation | 95.13% |
+| Used smartphone share | 90% |
+| Listings below UAH 10,000 | 56% |
+| IQR outliers | 2 |
+
+#### Price Distribution
+
+![Price Distribution](images/eda_price_distribution.png)
+
+The original price distribution demonstrates positive
+skewness. Logarithmic transformation improves its
+distributional characteristics and provides a basis
+for considering a logarithmic regression specification.
+
+#### Market Segmentation
+
+![Market Segmentation](images/eda_market_segmentation.png)
+
+The sample is concentrated in the lower price segments,
+with 56% of listings priced below UAH 10,000.
+
+#### Price Variability
+
+![Price Variability](images/eda_price_variability.png)
+
+Within-generation coefficients of variation range from
+12.87% to 55.01% for groups containing at least three
+observations, compared with 95.13% for the full
+market analysis sample.
+
+#### Correlation Analysis
+
+![Correlation Analysis](images/eda_correlation_matrix.png)
+
+| Price Determinant | Pearson r | Spearman rho |
+|---|---:|---:|
+| Model age | -0.8819 | -0.8926 |
+| Log storage capacity | 0.7252 | 0.7253 |
+| Premium variant | 0.4853 | 0.4958 |
+| New condition | 0.2116 | 0.2268 |
+
+Model age, storage capacity, and premium variants
+demonstrate statistically significant bivariate
+associations with log prices after Holm correction.
+
+#### Potential Price Determinants
+
+![Price Determinants](images/eda_price_determinants.png)
+
+The exploratory results support further investigation
+using a multivariate hedonic pricing model.
+
+All findings describe a small, non-random market
+snapshot and should not be interpreted as causal
+or nationally representative estimates.
+
+The source HTML, processed datasets, and SQLite
+database are excluded from the public repository.
+Re-executing the analytical notebook requires a
+locally prepared database.
+
 ---
 
 ## 10. Testing and Code Coverage
 
 The project includes a comprehensive automated testing
-framework covering the implemented scraper package.
+framework covering data extraction, quality assessment,
+data processing, and database integration.
 
 ### 10.1. Testing Architecture
 
@@ -486,7 +661,9 @@ framework covering the implemented scraper package.
 | test_reporting.py | Unit | 194 |
 | test_pipeline.py | Integration | 191 |
 | test_integration.py | Snapshot integration | 15 |
-| **Total** | | **975** |
+| test_cleaning.py | Data processing | 44 |
+| test_database.py | Database testing | 15 |
+| **Total** | | **1034** |
 
 
 The testing framework covers:
@@ -532,9 +709,9 @@ The full test suite executed in the working development
 environment produced:
 
 ```text
-975 passed
-Statement coverage: 100%
-Branch coverage: 100%
+1034 passed
+Combined statement and branch coverage: 92%
+Scraper statement and branch coverage: 100%
 ```
 
 Coverage measures execution of the implemented code.
@@ -553,9 +730,15 @@ Detailed testing information is available in the
 > which included 781 automated tests, 267 statements,
 > and 96 branches.
 >
-> The current implementation includes 975 automated tests,
+> The subsequent scraper implementation included 975 tests,
 > 420 statements, and 178 branches, with 100% statement
 > and branch coverage in the working development environment.
+>
+> The extended project now includes 1034 passing tests.
+> Combined coverage across scraper, processing, and
+> database modules is 92%.
+> Independent clean environment verification of the
+> latest implementation remains pending.
 > Independent clean environment verification of the extended
 > implementation has not yet been repeated.
 
@@ -674,7 +857,7 @@ dependencies and the testing tools.
 Expected results without the original HTML snapshot:
 
 ```text
-960 passed, 15 skipped
+1019 passed, 15 skipped (expected without the source snapshot)
 ```
 
 ### 12.7. Run Unit Tests
@@ -815,39 +998,39 @@ the reported implementation and testing results.
 
 ### Phase 3. Data Cleaning and Transformation
 
-- [ ] Product model identification.
-- [ ] Price type classification.
-- [ ] Numerical price standardization.
-- [ ] Storage capacity extraction.
-- [ ] Product condition classification.
-- [ ] Geographic data normalization.
-- [ ] Listing date transformation.
-- [ ] Missing value assessment.
-- [ ] Outlier identification.
-- [ ] Analytical dataset preparation.
+- [x] Product model identification.
+- [x] Price type classification.
+- [x] Numerical price standardization.
+- [x] Storage capacity extraction.
+- [x] Product condition classification.
+- [x] Geographic data normalization.
+- [x] Listing date transformation.
+- [x] Missing value assessment.
+- [x] Outlier identification.
+- [x] Analytical dataset preparation.
 
 ### Phase 4. Database and Data Storage
 
-- [ ] Database schema design.
-- [ ] SQLite integration.
-- [ ] Data persistence.
-- [ ] Data integrity validation.
-- [ ] CSV export.
-- [ ] Excel export.
+- [x] Database schema design.
+- [x] SQLite integration.
+- [x] Data persistence.
+- [x] Data integrity validation.
+- [x] CSV export.
+- [x] Excel export.
 
 ### Phase 5. Exploratory Data Analysis
 
-- [ ] Descriptive statistics.
-- [ ] Price distribution analysis.
-- [ ] Product model analysis.
-- [ ] Regional price analysis.
-- [ ] Product condition analysis.
-- [ ] Market segmentation.
-- [ ] Statistical visualization.
+- [x] Descriptive statistics.
+- [x] Price distribution analysis.
+- [x] Product model analysis.
+- [x] Regional price analysis.
+- [x] Product condition analysis.
+- [x] Market segmentation.
+- [x] Statistical visualization.
 
 ### Phase 6. Statistical and Econometric Analysis
 
-- [ ] Correlation analysis.
+- [x] Correlation analysis.
 - [ ] Statistical hypothesis testing.
 - [ ] Regression modeling.
 - [ ] Hedonic pricing analysis.
@@ -857,9 +1040,9 @@ the reported implementation and testing results.
 
 ### Phase 7. Market Analytics and Business Reporting
 
-- [ ] Market structure assessment.
+- [x] Market structure assessment.
 - [ ] Price benchmarking.
-- [ ] Price depreciation analysis.
+- [ ] Cross-sectional model age and price analysis.
 - [ ] Business-oriented visualizations.
 - [ ] Analytical dashboards.
 - [ ] Executive summary.

@@ -1,6 +1,23 @@
 
 # Reproducibility Documentation
 
+
+> **Reproducibility scope**
+>
+> This document describes the independent clean environment
+> verification of the historical 781-test baseline.
+>
+> The extended project currently contains 1034 passing tests
+> in the working development environment.
+>
+> The previously measured 100% statement and branch coverage
+> applies to the scraper package, not the complete extended
+> project.
+>
+> Independent clean environment verification of the latest
+> implementation remains pending.
+
+
 ## OLX iPhone Market Analysis
 
 **Validation scope:** Web Scraping and Data Quality Pipeline\

@@ -50,3 +50,8 @@ CURRENCY = "UAH"
 TIMEZONE = "Europe/Kyiv"
 REPORT_SCHEMA_VERSION = "1.0.0"
 REPORT_TYPE = "data_quality"
+
+# Assumed snapshot date based on source file metadata.
+# This date has not been independently verified.
+SNAPSHOT_DATE = "2026-10-02"
+SNAPSHOT_DATE_SOURCE = "assumed_from_file_mtime"
