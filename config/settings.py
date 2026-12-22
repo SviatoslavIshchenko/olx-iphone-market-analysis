@@ -15,6 +15,7 @@ DATABASE_DIR = BASE_DIR / "database"
 LOGS_DIR = BASE_DIR / "logs"
 REPORTS_DIR = BASE_DIR / "reports"
 IMAGES_DIR = BASE_DIR / "images"
+QUALITY_REPORT_FILE = REPORTS_DIR / "data_quality_report.json"
 
 
 # ==============================
@@ -47,3 +48,5 @@ PROJECT_NAME = "OLX iPhone Market Analysis"
 ENCODING = "utf-8"
 CURRENCY = "UAH"
 TIMEZONE = "Europe/Kyiv"
+REPORT_SCHEMA_VERSION = "1.0.0"
+REPORT_TYPE = "data_quality"

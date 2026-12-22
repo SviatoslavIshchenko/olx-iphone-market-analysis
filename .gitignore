@@ -39,12 +39,23 @@ logs/*
 # Jupyter Notebook
 .ipynb_checkpoints/
 
-# Testing
+# Testing and Coverage
 .pytest_cache/
 .coverage
+.coverage.*
 htmlcov/
+coverage.xml
+coverage.json
 
 # Operating System Files
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Local coverage evidence archive
+/reports/clean_environment_coverage.zip
+
+/reports/sample_quality_report.json
+
+# Generated data quality report
+/reports/data_quality_report.json

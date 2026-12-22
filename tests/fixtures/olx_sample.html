@@ -1,0 +1,239 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Synthetic OLX iPhone Test Fixture</title>
+
+    <!-- Synthetic data for automated testing only. -->
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "name": "Synthetic iPhone Listings",
+        "offers": {
+            "@type": "AggregateOffer",
+            "offers": [
+                {
+                    "@type": "Offer",
+                    "url": "https://www.olx.ua/d/obyavlenie/test-1001.html",
+                    "name": "iPhone 13",
+                    "price": 12500,
+                    "priceCurrency": "UAH",
+                    "itemCondition": "https://schema.org/UsedCondition",
+                    "availability": "https://schema.org/InStock",
+                    "areaServed": {"name": "Чернівці"},
+                    "image": [
+                        "https://example.com/images/1001-1.jpg",
+                        "https://example.com/images/1001-2.jpg"
+                    ],
+                    "priceValidUntil": "2026-12-31"
+                },
+                {
+                    "@type": "Offer",
+                    "url": "https://www.olx.ua/d/obyavlenie/test-1002.html",
+                    "name": "iPhone 14",
+                    "price": 18000,
+                    "priceCurrency": "UAH",
+                    "itemCondition": "https://schema.org/UsedCondition",
+                    "availability": "https://schema.org/InStock",
+                    "areaServed": {"name": "Київ"},
+                    "image": [
+                        "https://example.com/images/1002-1.jpg"
+                    ],
+                    "priceValidUntil": "2026-12-31"
+                },
+                {
+                    "@type": "Offer",
+                    "url": "https://www.olx.ua/d/obyavlenie/test-1005.html",
+                    "name": "iPhone 14 Pro",
+                    "price": 23000,
+                    "priceCurrency": "UAH",
+                    "itemCondition": "https://schema.org/UsedCondition",
+                    "availability": "https://schema.org/InStock",
+                    "areaServed": {"name": "Львів"},
+                    "image": [
+                        "https://example.com/images/1005-1.jpg"
+                    ],
+                    "priceValidUntil": "2026-12-31"
+                },
+                {
+                    "@type": "Offer",
+                    "url": "https://www.olx.ua/d/obyavlenie/test-1006.html",
+                    "name": "iPhone 15 Pro Max",
+                    "price": 30000,
+                    "priceCurrency": "UAH",
+                    "itemCondition": "https://schema.org/UsedCondition",
+                    "availability": "https://schema.org/InStock",
+                    "areaServed": {"name": "Одеса"},
+                    "image": [
+                        "https://example.com/images/1006-1.jpg"
+                    ],
+                    "priceValidUntil": "2026-12-31"
+                },
+                {
+                    "@type": "Offer",
+                    "url": "https://www.olx.ua/d/obyavlenie/test-1007.html",
+                    "name": "iPhone 11",
+                    "price": 7500,
+                    "priceCurrency": "USD",
+                    "itemCondition": "https://schema.org/UsedCondition",
+                    "availability": "https://schema.org/InStock",
+                    "areaServed": {"name": "Харків"},
+                    "image": [
+                        "https://example.com/images/1007-1.jpg"
+                    ],
+                    "priceValidUntil": "2026-12-31"
+                }
+            ]
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+<main>
+
+    <!-- Scenario 1: Fully consistent listing -->
+    <div data-testid="l-card" id="1001">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1001.html?source=test#details">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 13</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">12 500 грн.</p>
+        <p>Вживане</p>
+        <p data-testid="location-date">
+            Чернівці - 01 грудня 2026 р.
+        </p>
+        <span data-testid="card-delivery-badge">
+            OLX Доставка
+        </span>
+    </div>
+
+    <!-- Scenario 2: Negotiable price -->
+    <div data-testid="l-card" id="1002">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1002.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 14</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">
+            18 000 грн. Договірна
+        </p>
+        <p>Вживане</p>
+        <p data-testid="location-date">
+            Київ - 02 грудня 2026 р.
+        </p>
+        <span data-testid="card-delivery-badge">
+            OLX Доставка
+        </span>
+    </div>
+
+    <!-- Scenario 3: HTML-only listing -->
+    <div data-testid="l-card" id="1003">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1003.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 15</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">25 000 грн.</p>
+        <p>Нове</p>
+        <p data-testid="location-date">
+            Дніпро - 03 грудня 2026 р.
+        </p>
+        <span data-testid="card-delivery-badge">
+            OLX Доставка
+        </span>
+    </div>
+
+    <!-- Scenario 4: Exchange listing -->
+    <div data-testid="l-card" id="1004">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1004.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 12</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">Обмін</p>
+        <p>Вживане</p>
+        <p data-testid="location-date">
+            Луцьк - 04 грудня 2026 р.
+        </p>
+    </div>
+
+    <!-- Scenario 5: Price mismatch -->
+    <div data-testid="l-card" id="1005">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1005.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 14 Pro</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">22 000 грн.</p>
+        <p>Вживане</p>
+        <p data-testid="location-date">
+            Львів - 05 грудня 2026 р.
+        </p>
+        <span data-testid="card-delivery-badge">
+            OLX Доставка
+        </span>
+    </div>
+
+    <!-- Scenario 6: Title mismatch -->
+    <div data-testid="l-card" id="1006">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1006.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 15 Pro</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">30 000 грн.</p>
+        <p>Вживане</p>
+        <p data-testid="location-date">
+            Одеса - 06 грудня 2026 р.
+        </p>
+        <span data-testid="card-delivery-badge">
+            OLX Доставка
+        </span>
+    </div>
+
+    <!-- Scenario 7: Currency mismatch -->
+    <div data-testid="l-card" id="1007">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1007.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone 11</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">7 500 грн.</p>
+        <p>Вживане</p>
+        <p data-testid="location-date">
+            Харків - 07 грудня 2026 р.
+        </p>
+        <span data-testid="card-delivery-badge">
+            OLX Доставка
+        </span>
+    </div>
+
+    <!-- Scenario 8: Missing location and JSON-LD -->
+    <div data-testid="l-card" id="1008">
+        <a data-testid="card-title-link"
+           href="/d/obyavlenie/test-1008.html">
+            <div data-testid="ad-card-title">
+                <h4>iPhone SE</h4>
+            </div>
+        </a>
+        <p data-testid="ad-price">5 000 грн.</p>
+        <p>Вживане</p>
+    </div>
+
+</main>
+
+</body>
+</html>

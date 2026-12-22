@@ -1,0 +1,17 @@
+
+# OLX iPhone Market Analysis
+# Development Dependencies
+
+# Main Project Dependencies
+-r requirements.txt
+
+# Jupyter Notebook
+jupyter==1.1.1
+ipykernel==7.4.0
+
+# Automated Testing
+pytest==9.2.0
+
+# Code Coverage
+pytest-cov==7.1.0
+coverage==7.18.0
